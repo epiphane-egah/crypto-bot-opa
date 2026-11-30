@@ -78,7 +78,7 @@ def setup_telemetry(
     '''
     reader = PeriodicExportingMetricReader(
         CloudMonitoringMetricsExporter(),
-        export_interval_millis=60_000,
+        export_interval_millis=600_000,
     )
 
     '''paramètre de notre forunisseur de métriques
@@ -138,8 +138,8 @@ def setup_telemetry(
     # TRACES -> Google Cloud Trace (cheminement des requêtes http)
     tracer_provider = TracerProvider(
         resource=resource,
-        # échantillonne 10 % des traces racines, respecte la décision du parent
-        sampler=ParentBased(TraceIdRatioBased(0.1)),
+        # échantillonne 1 % des traces racines, respecte la décision du parent
+        sampler=ParentBased(TraceIdRatioBased(0.01)),
     )
     tracer_provider.add_span_processor(BatchSpanProcessor(CloudTraceSpanExporter()))
     trace.set_tracer_provider(tracer_provider)
